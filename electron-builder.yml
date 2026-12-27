@@ -1,0 +1,17 @@
+appId: com.bozhi.dumi
+productName: Dumi
+copyright: Copyright © 2026 Bozhi
+directories: { output: dist, buildResources: resources }
+files: [out/**, package.json]
+asarUnpack: ['**/node_modules/koffi/**', '**/node_modules/@koromix/**']
+electronLanguages: [en-US]
+compression: normal # maximum runs out of memory
+extraResources:
+  # Turbo is left out on purpose: the app downloads it on computers that can run it.
+  - { from: vendor/whisper, to: vendor/whisper, filter: ['*.dll', whisper-server.exe] }
+  - { from: vendor/models, to: vendor/models, filter: [ggml-small-q5_1.bin, 'ggml-silero-*.bin'] }
+  - { from: resources, to: resources, filter: ['*.png', check.wav] }
+  - { from: LICENSE, to: LICENSE.txt }
+  - { from: THIRD_PARTY.md, to: THIRD_PARTY.md }
+win: { target: nsis, icon: resources/icon.ico }
+nsis: { oneClick: false, perMachine: false, allowToChangeInstallationDirectory: true, artifactName: 'Dumi-Setup-${version}.exe', differentialPackage: false }
