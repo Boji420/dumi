@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto'
 import type { OverlayState, Phase, Recording } from '../shared/types'
 import type { Hotkeys } from './hotkeys'
 import { insertText } from './insert'
+import { fixNames } from './names'
 import { REJECTED, type Refiner } from './refine'
 import type { Store } from './store'
 import { applyReplacements, removeFillers, vocabularyPrompt } from './text'
@@ -119,13 +120,15 @@ export class Dictation {
 
       const said = s.removeFillers ? removeFillers(heard) : heard
       if (!said) return this.fail('No words heard')
-      let text = applyReplacements(said, s.replacements)
+      const names = (t: string) => (s.fixNames ? fixNames(t, s.vocabulary, s.replacements) : { text: t, names: [] })
+      const named = names(said)
+      let text = applyReplacements(named.text, s.replacements)
       let refined = false
       let note = ''
       if (s.refine.enabled) {
         this.set('refining')
         try {
-          text = applyReplacements(await this.d.refiner.refine(text, s.refine, s.vocabulary), s.replacements)
+          text = applyReplacements(names(await this.d.refiner.refine(text, s.refine, [...s.vocabulary, ...named.names])).text, s.replacements)
           refined = true
         } catch (e) {
           const reason = (e as Error).message

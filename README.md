@@ -10,7 +10,7 @@ Speech recognition runs on your own computer. No account, no payments, no ads, a
 
 You need Windows 10 or 11 (64-bit), about 1 GB of disk space and 1.5 GB of free memory. A graphics card is optional.
 
-1. Open the [latest release](../../releases/latest) and download `Dumi-Setup-0.2.0.exe` (290 MB).
+1. Open the [latest release](../../releases/latest) and download `Dumi-Setup-0.3.0.exe` (290 MB).
 2. Open the file. Windows will probably show a blue "Windows protected your PC" window, see below.
 3. Follow the installer and start Dumi. The first start takes up to a minute, because Dumi checks what your computer is good at.
 4. Click into any text box, hold **Right Ctrl**, talk, and let go.
@@ -22,7 +22,7 @@ Windows shows this for apps without a paid signing certificate. Dumi is free and
 Only continue if you downloaded the file from this page. To check that it was not changed, open PowerShell in the download folder and run:
 
 ```powershell
-Get-FileHash .\Dumi-Setup-0.2.0.exe
+Get-FileHash .\Dumi-Setup-0.3.0.exe
 ```
 
 The result must match the SHA-256 on the release page. Then choose **More info** and **Run anyway**. If your antivirus names a specific virus, or anything looks wrong, stop and do not run it. On a shared or school computer, ask the owner first.
@@ -34,7 +34,7 @@ The result must match the SHA-256 on the release page. Then choose **More info**
 - **Ctrl + Alt + V** inserts the last dictation again.
 - Closing the window leaves Dumi in the tray next to the clock. Quit from there.
 
-Everything can be changed under Settings. Names it gets wrong go under Vocabulary. For short phrases, choosing your language in Settings works better than automatic detection.
+Everything can be changed under Settings. Dumi corrects many well-known artists, apps and games by itself. Add your own names under Vocabulary. For short phrases, choosing your language in Settings works better than automatic detection.
 
 ## Which speech model?
 

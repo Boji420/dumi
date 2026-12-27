@@ -21,12 +21,13 @@ if (mode === 'import') {
 const app = spawn(exe, [`--remote-debugging-port=${port}`, '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream', `--use-file-for-fake-audio-capture=${resolve('tests/jfk.wav')}%noloop`],
   { env: { ...process.env, DUMI_DATA_DIR: data, DUMI_IMPORT_DIR: old }, stdio: 'ignore' })
 const failed = []
+let state = null // the last engine state, to explain a timeout
 const check = (name, ok, extra = '') => { console.log(ok ? 'ok  ' : 'FAIL', name, extra); if (!ok) failed.push(name) }
 try {
   const p = await page(port, 'index.html')
   const get = (what) => p.eval(`window.dumi.${what}`)
   const t = Date.now()
-  await until(async () => (await get('getSettings()')).setup !== 'new' && ['ready', 'error'].includes((await get('getState()')).engine.state), 60000, 'the first start')
+  await until(async () => (state = await get('getState()')) && (await get('getSettings()')).setup !== 'new' && ['ready', 'error'].includes(state.engine.state), 60000, 'the first start')
   const { engine } = await get('getState()')
   const s = await get('getSettings()')
   check('engine ready', engine.state === 'ready', `${engine.detail} on ${engine.device}, ${Date.now() - t} ms, setup ${s.setup}`)
@@ -56,5 +57,5 @@ try {
   }
   check('no errors in the console', !p.logs.length, p.logs.join('\n'))
   p.close()
-} catch (e) { check(e.message, false) } finally { app.kill() }
+} catch (e) { check(e.message, false, JSON.stringify(state)) } finally { app.kill() }
 process.exit(failed.length ? 1 : 0)

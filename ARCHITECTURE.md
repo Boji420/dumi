@@ -20,6 +20,7 @@ hold key / shortcut ──> Dictation (main) ──start/stop──> overlay win
 | `src/main/win32.ts` | Win32 calls through koffi: key state, SendInput, foreground app, job object |
 | `src/main/hotkeys.ts` | Hold-to-talk by key-state polling; other shortcuts through Electron |
 | `src/main/insert.ts` | Puts text into the active app and restores the clipboard |
+| `src/main/names.ts` | Well-known names and the user's own words, corrected by sound and topic |
 | `src/main/text.ts` | Pure text functions (unit tested) |
 | `src/main/store.ts` | Settings and history as JSON, written atomically |
 | `src/renderer/` | `index.html` is the main window, `overlay.html` the floating indicator and recorder |

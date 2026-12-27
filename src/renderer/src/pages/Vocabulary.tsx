@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { Settings } from '../../../shared/types'
+import { Row, Switch } from '../ui'
 
 type Props = { settings: Settings; save: (p: Partial<Settings>) => void }
 
@@ -28,6 +29,11 @@ export function Vocabulary({ settings, save }: Props) {
   return (
     <>
       <h1>Vocabulary</h1>
+      <section>
+        <Row label="Fix names" note="Corrects well-known artists, apps and games, and your own words below, when they were written as they sound.">
+          {(id) => <Switch id={id} on={settings.fixNames} onChange={(fixNames) => save({ fixNames })} />}
+        </Row>
+      </section>
       <section>
         <h2>Words to listen for</h2>
         <p className="lead">Names, brands and jargon. Dumi leans towards these spellings when it hears something close.</p>

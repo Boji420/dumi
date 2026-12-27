@@ -14,6 +14,7 @@ export interface Settings {
   insertMode: 'paste' | 'type'
   trailingSpace: boolean
   removeFillers: boolean
+  fixNames: boolean
   sounds: boolean
   keepHistory: boolean
   startAtLogin: boolean
@@ -44,6 +45,7 @@ export const DEFAULTS: Settings = {
   insertMode: 'paste',
   trailingSpace: true,
   removeFillers: true,
+  fixNames: true,
   sounds: true,
   keepHistory: true,
   startAtLogin: false,
